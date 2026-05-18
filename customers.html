@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintFlow — Customers</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">🖨</div><span class="logo-text">PrintFlow</span></div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user"><div class="user-row"><div class="avatar">SA</div><div class="user-info"><div class="user-name">System Admin</div><div class="user-role">Administrator</div></div></div></div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="topbar-btn menu-btn" id="menuBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="topbar-spacer"></div>
+      <button class="topbar-btn" id="darkToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg></button>
+      <button class="topbar-btn notif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="avatar">SA</div>
+    </header>
+    <main class="page-content">
+
+      <div class="page-header animate">
+        <div>
+          <div class="page-title">Customers</div>
+          <div class="page-subtitle">5 registered customers</div>
+        </div>
+        <div class="page-actions">
+          <div class="search-wrap" style="width:220px">
+            <span class="search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input class="input" placeholder="Name, phone, email..." style="font-size:0.8125rem" oninput="filterCustomers(this.value)">
+          </div>
+          <button class="btn btn-primary" onclick="openModal('addCustomerModal')">+ New Customer</button>
+        </div>
+      </div>
+
+      <!-- Customer Cards Grid -->
+      <div id="customerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px" class="animate delay-1"></div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Add/Edit Customer Modal -->
+<div class="modal-overlay" id="addCustomerModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="custModalTitle">New Customer</span>
+      <button class="modal-close" onclick="closeModal('addCustomerModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="label">Full Name *</label>
+        <input class="input" id="custName" placeholder="Customer full name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="label">Phone</label>
+          <input class="input" id="custPhone" placeholder="+234...">
+        </div>
+        <div class="form-group">
+          <label class="label">Email</label>
+          <input class="input" type="email" id="custEmail" placeholder="email@example.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="label">Address</label>
+        <input class="input" id="custAddr" placeholder="Customer address">
+      </div>
+      <div class="form-group">
+        <label class="label">Notes</label>
+        <textarea class="input" rows="3" id="custNotes" placeholder="Special notes about this customer..."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('addCustomerModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCustomer()">Create Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Customer Profile Modal -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal lg">
+    <div class="modal-head">
+      <span class="modal-title">Customer Profile</span>
+      <button class="modal-close" onclick="closeModal('profileModal')">✕</button>
+    </div>
+    <div class="modal-body" id="profileBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('profileModal')">Close</button>
+      <button class="btn btn-primary" onclick="closeModal('profileModal');location.href='sales.html'">+ New Sale</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--text);color:var(--card);padding:12px 20px;border-radius:12px;font-size:0.8125rem;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999"></div>
+
+<script src="../assets/shared.js"></script>
+<script>
+const NAV=[{icon:'⊞',label:'Dashboard',href:'dashboard.html'},{icon:'🛍',label:'Sales & POS',href:'sales.html'},{icon:'🖨',label:'Print Jobs',href:'jobs.html'},{icon:'📦',label:'Inventory',href:'inventory.html'},{icon:'👥',label:'Customers',href:'customers.html'},{icon:'💳',label:'Transactions',href:'transactions.html'},{icon:'📊',label:'Reports',href:'reports.html'},{icon:'⚙️',label:'Settings',href:'settings.html'}];
+document.getElementById('sidebarNav').innerHTML=NAV.map(n=>`<a href="${n.href}" class="nav-item${n.label==='Customers'?' active':''}"><span>${n.icon}</span><span>${n.label}</span></a>`).join('');
+if(localStorage.getItem('pf_dark')==='1')document.documentElement.classList.add('dark');
+document.getElementById('darkToggle').onclick=()=>{const on=document.documentElement.classList.toggle('dark');localStorage.setItem('pf_dark',on?'1':'0')};
+document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')};
+document.getElementById('sidebarOverlay').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')};
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.transform='translateY(0)';t.style.opacity='1';setTimeout(()=>{t.style.transform='translateY(80px)';t.style.opacity='0'},3000)}
+
+let CUSTOMERS=[
+  {id:1,name:'Adebayo Enterprises',email:'adebayo@example.com',phone:'+234 801 234 5678',addr:'12 Commercial Ave, Lagos',notes:'Bulk orders monthly. Prefer bank transfer.',spent:45000,orders:12,pts:450,since:'Jan 2024',
+    recent:[{inv:'INV-2024-0018',date:'May 15',total:67000,status:'pending'},{inv:'INV-2024-0014',date:'May 1',total:12000,status:'paid'},{inv:'INV-2024-0008',date:'Apr 18',total:24000,status:'paid'}]},
+  {id:2,name:'Lagos University',email:'procurement@lasu.edu.ng',phone:'+234 802 345 6789',addr:'University Road, Lagos',notes:'Academic institution. Request receipts for each purchase.',spent:180000,orders:45,pts:1800,since:'Mar 2023',
+    recent:[{inv:'INV-2024-0023',date:'May 17',total:180000,status:'paid'},{inv:'INV-2024-0016',date:'May 14',total:240000,status:'paid'},{inv:'INV-2024-0011',date:'May 5',total:45000,status:'paid'}]},
+  {id:3,name:'TechStart Nigeria',email:'office@techstart.ng',phone:'+234 803 456 7890',addr:'Victoria Island, Lagos',notes:'Startup. Always in a hurry. Prefer rush jobs.',spent:32000,orders:8,pts:320,since:'Apr 2024',
+    recent:[{inv:'INV-2024-0022',date:'May 17',total:45000,status:'paid'},{inv:'INV-2024-0015',date:'May 14',total:28000,status:'partially_paid'}]},
+  {id:4,name:'Grace Okonkwo',email:'grace.ok@gmail.com',phone:'+234 804 567 8901',addr:'Surulere, Lagos',notes:'',spent:15000,orders:6,pts:150,since:'Feb 2024',
+    recent:[{inv:'INV-2024-0019',date:'May 16',total:12500,status:'paid'}]},
+  {id:5,name:'FreshMart Superstore',email:'admin@freshmart.ng',phone:'+234 805 678 9012',addr:'Ikeja, Lagos',notes:'Large supermarket chain. Monthly bulk flyers.',spent:92000,orders:23,pts:920,since:'Dec 2023',
+    recent:[{inv:'INV-2024-0020',date:'May 16',total:92000,status:'partially_paid'}]},
+];
+
+const GRADIENTS=['linear-gradient(135deg,#0A84FF,#00C7FF)','linear-gradient(135deg,#34C759,#30D158)','linear-gradient(135deg,#FF9F0A,#FF6B00)','linear-gradient(135deg,#BF5AF2,#9656DA)','linear-gradient(135deg,#FF3B30,#FF6060)'];
+
+function initials(n){return n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}
+function statusBadge(s){const m={paid:'badge-green',pending:'badge-orange',partially_paid:'badge-orange'};return`<span class="badge ${m[s]||'badge-gray'}">${s.replace('_',' ')}</span>`}
+
+function renderCustomers(list){
+  document.getElementById('customerGrid').innerHTML=list.map((c,i)=>`
+    <div class="card" style="padding:20px;transition:box-shadow 0.2s;cursor:pointer" onmouseover="this.style.boxShadow='0 8px 32px rgba(0,0,0,0.1)'" onmouseout="this.style.boxShadow=''">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:42px;height:42px;border-radius:13px;background:${GRADIENTS[i%GRADIENTS.length]};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;flex-shrink:0">${initials(c.name)}</div>
+          <div>
+            <div style="font-weight:700;font-size:0.875rem">${c.name}</div>
+            <div class="text-xs text-muted">${c.orders} orders</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button onclick="event.stopPropagation();viewProfile(${c.id})" style="background:none;border:none;cursor:pointer;color:var(--muted);padding:4px 6px;border-radius:7px;font-size:13px" title="View">👁</button>
+          <button onclick="event.stopPropagation();editCustomer(${c.id})" style="background:none;border:none;cursor:pointer;color:var(--muted);padding:4px 6px;border-radius:7px;font-size:13px" title="Edit">✏️</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:14px">
+        ${c.phone?`<div style="display:flex;align-items:center;gap:7px;font-size:0.75rem;color:var(--muted)"><span>📞</span>${c.phone}</div>`:''}
+        ${c.email?`<div style="display:flex;align-items:center;gap:7px;font-size:0.75rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span>✉️</span>${c.email}</div>`:''}
+        ${c.addr?`<div style="display:flex;align-items:center;gap:7px;font-size:0.75rem;color:var(--muted)"><span>📍</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.addr}</span></div>`:''}
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div class="text-xs text-muted">Total Spent</div>
+          <div style="font-size:1rem;font-weight:800;color:var(--primary)">₦${c.spent.toLocaleString()}</div>
+        </div>
+        ${c.pts>0?`<div style="display:flex;align-items:center;gap:5px;font-size:0.75rem;background:var(--warning-light);color:var(--warning);padding:4px 10px;border-radius:20px;font-weight:700">⭐ ${c.pts} pts</div>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function filterCustomers(q){
+  const lq=q.toLowerCase();
+  renderCustomers(CUSTOMERS.filter(c=>c.name.toLowerCase().includes(lq)||c.email.toLowerCase().includes(lq)||c.phone.includes(lq)));
+}
+
+function viewProfile(id){
+  const c=CUSTOMERS.find(x=>x.id===id);
+  const i=CUSTOMERS.indexOf(c);
+  document.getElementById('profileBody').innerHTML=`
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+      <div style="width:56px;height:56px;border-radius:16px;background:${GRADIENTS[i%GRADIENTS.length]};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;flex-shrink:0">${initials(c.name)}</div>
+      <div>
+        <div style="font-size:1.1rem;font-weight:800">${c.name}</div>
+        <div class="text-xs text-muted">Customer since ${c.since}</div>
+      </div>
+    </div>
+    <div class="grid-3 mb-16">
+      ${[{l:'Total Spent',v:'₦'+c.spent.toLocaleString()},{l:'Orders',v:c.orders},{l:'Loyalty Pts',v:c.pts}].map(s=>`
+        <div style="background:var(--bg);border-radius:12px;padding:12px;text-align:center">
+          <div style="font-size:1.2rem;font-weight:800">${s.v}</div>
+          <div class="text-xs text-muted">${s.l}</div>
+        </div>`).join('')}
+    </div>
+    <div class="grid-2 mb-16" style="font-size:0.8125rem">
+      ${c.phone?`<div><div class="label">Phone</div><div>${c.phone}</div></div>`:''}
+      ${c.email?`<div><div class="label">Email</div><div>${c.email}</div></div>`:''}
+      ${c.addr?`<div style="grid-column:1/-1"><div class="label">Address</div><div>${c.addr}</div></div>`:''}
+      ${c.notes?`<div style="grid-column:1/-1"><div class="label">Notes</div><div style="background:var(--bg);border-radius:10px;padding:10px 12px">${c.notes}</div></div>`:''}
+    </div>
+    <div class="label mb-8">Recent Sales</div>
+    ${c.recent.map(r=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-radius:10px;padding:10px 14px;margin-bottom:6px;font-size:0.8125rem">
+        <span class="font-mono" style="font-size:0.72rem;color:var(--primary)">${r.inv}</span>
+        <span class="text-muted">${r.date}</span>
+        <span style="font-weight:700">₦${r.total.toLocaleString()}</span>
+        ${statusBadge(r.status)}
+      </div>`).join('')}`;
+  openModal('profileModal');
+}
+
+function editCustomer(id){
+  const c=CUSTOMERS.find(x=>x.id===id);
+  document.getElementById('custModalTitle').textContent='Edit: '+c.name;
+  document.getElementById('custName').value=c.name;
+  document.getElementById('custPhone').value=c.phone;
+  document.getElementById('custEmail').value=c.email;
+  document.getElementById('custAddr').value=c.addr;
+  document.getElementById('custNotes').value=c.notes;
+  openModal('addCustomerModal');
+}
+
+function saveCustomer(){
+  const name=document.getElementById('custName').value.trim();
+  if(!name){showToast('Name is required');return;}
+  showToast('Customer saved successfully!');
+  closeModal('addCustomerModal');
+  document.getElementById('custName').value='';
+  document.getElementById('custPhone').value='';
+  document.getElementById('custEmail').value='';
+  document.getElementById('custAddr').value='';
+  document.getElementById('custNotes').value='';
+}
+
+renderCustomers(CUSTOMERS);
+</script>
+</body>
+</html>

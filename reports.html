@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintFlow — Reports</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">🖨</div><span class="logo-text">PrintFlow</span></div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user"><div class="user-row"><div class="avatar">SA</div><div class="user-info"><div class="user-name">System Admin</div><div class="user-role">Administrator</div></div></div></div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="topbar-btn menu-btn" id="menuBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="topbar-spacer"></div>
+      <button class="topbar-btn" id="darkToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg></button>
+      <button class="topbar-btn notif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="avatar">SA</div>
+    </header>
+    <main class="page-content">
+
+      <div class="page-header animate">
+        <div>
+          <div class="page-title">Reports & Analytics</div>
+          <div class="page-subtitle">Business performance insights</div>
+        </div>
+        <div class="page-actions">
+          <input type="date" class="input" style="width:148px;font-size:0.8125rem" value="2024-05-01">
+          <input type="date" class="input" style="width:148px;font-size:0.8125rem" value="2024-05-17">
+          <select class="input" style="width:110px;font-size:0.8125rem"><option>Daily</option><option>Weekly</option><option>Monthly</option></select>
+          <button class="btn btn-secondary" onclick="showToast('Report exported!')">📥 CSV</button>
+          <button class="btn btn-secondary" onclick="showToast('PDF generated!')">📄 PDF</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs animate delay-1">
+        <button class="tab active" onclick="switchTab('sales',this)">📊 Sales Report</button>
+        <button class="tab" onclick="switchTab('inventory',this)">📦 Inventory</button>
+        <button class="tab" onclick="switchTab('staff',this)">👥 Staff</button>
+      </div>
+
+      <!-- SALES TAB -->
+      <div id="tab-sales">
+        <!-- Summary -->
+        <div class="stat-grid animate delay-1">
+          <div class="card stat-card">
+            <div class="stat-icon bg-blue">₦</div>
+            <div class="stat-value">₦4.87M</div>
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-sub">589 orders</div>
+            <div class="stat-trend trend-up">↑ 5.3%</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon bg-green">📈</div>
+            <div class="stat-value">₦8,268</div>
+            <div class="stat-label">Avg Order Value</div>
+            <div class="stat-sub">Per transaction</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon bg-red">📉</div>
+            <div class="stat-value">₦246K</div>
+            <div class="stat-label">Total Expenses</div>
+            <div class="stat-sub">28 expense entries</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon bg-purple">💰</div>
+            <div class="stat-value">₦4.62M</div>
+            <div class="stat-label">Net Profit</div>
+            <div class="stat-sub">This period</div>
+            <div class="stat-trend trend-up">↑ 6.1%</div>
+          </div>
+        </div>
+
+        <!-- Order status breakdown -->
+        <div class="grid-3 mb-20 animate delay-2">
+          <div class="card card-pad" style="text-align:center">
+            <div style="font-size:2rem;font-weight:800;color:var(--success)">521</div>
+            <div class="text-sm text-muted mt-4">Paid Orders</div>
+          </div>
+          <div class="card card-pad" style="text-align:center">
+            <div style="font-size:2rem;font-weight:800;color:var(--warning)">48</div>
+            <div class="text-sm text-muted mt-4">Pending Orders</div>
+          </div>
+          <div class="card card-pad" style="text-align:center">
+            <div style="font-size:2rem;font-weight:800;color:var(--danger)">20</div>
+            <div class="text-sm text-muted mt-4">Partial Orders</div>
+          </div>
+        </div>
+
+        <!-- Revenue Chart -->
+        <div class="card mb-20 animate delay-2">
+          <div class="card-header">
+            <span class="card-title">Daily Revenue — May 2024</span>
+          </div>
+          <div class="card-body">
+            <div id="revenueChart" style="height:180px;display:flex;align-items:flex-end;gap:3px;position:relative"></div>
+            <div id="revenueLabels" style="display:flex;justify-content:space-between;margin-top:8px;font-size:0.62rem;color:var(--muted)"></div>
+          </div>
+        </div>
+
+        <!-- Two col -->
+        <div class="grid-2 animate delay-3">
+          <!-- Top Customers -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">Top Customers</span><span class="text-xs text-muted">By revenue</span></div>
+            <div class="card-body" style="padding:14px" id="topCustomers"></div>
+          </div>
+          <!-- Top Services -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">Top Services</span><span class="text-xs text-muted">By revenue</span></div>
+            <div class="card-body" style="padding:14px">
+              <div id="servicesChart" style="height:140px;display:flex;align-items:flex-end;gap:8px;margin-bottom:12px"></div>
+              <div id="servicesLegend"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVENTORY TAB -->
+      <div id="tab-inventory" style="display:none">
+        <div class="grid-3 mb-20 animate">
+          <div class="card card-pad"><div style="font-size:1.5rem;font-weight:800">9</div><div class="text-sm text-muted mt-4">Total Items</div><div class="text-xs text-muted">Active items</div></div>
+          <div class="card card-pad"><div style="font-size:1.5rem;font-weight:800">₦485K</div><div class="text-sm text-muted mt-4">Stock Value</div><div class="text-xs text-muted">At cost price</div></div>
+          <div class="card card-pad"><div style="font-size:1.5rem;font-weight:800;color:var(--danger)">3</div><div class="text-sm text-muted mt-4">Low Stock</div><div class="text-xs text-muted">Need restocking</div></div>
+        </div>
+        <div class="card mb-20 animate delay-1">
+          <div class="card-header"><span class="card-title">Stock Value by Category</span></div>
+          <div class="card-body">
+            <div id="catChart" style="height:160px;display:flex;align-items:flex-end;gap:10px"></div>
+            <div id="catLabels" style="display:flex;justify-content:space-around;margin-top:8px;font-size:0.7rem;color:var(--muted)"></div>
+          </div>
+        </div>
+        <div class="card animate delay-2">
+          <div class="card-header"><span class="card-title">Inventory Overview</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>Category</th><th>Stock</th><th>Min</th><th>Cost</th><th>Value</th><th>Status</th></tr></thead>
+              <tbody id="invReportTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAFF TAB -->
+      <div id="tab-staff" style="display:none">
+        <div class="card mb-20 animate">
+          <div class="card-header"><span class="card-title">Staff Performance — May 1–17, 2024</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Staff Member</th><th>Role</th><th>Sales Count</th><th>Sales Revenue</th><th>Jobs Handled</th><th>Jobs Completed</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div style="font-weight:600">System Admin</div><div class="text-xs text-muted">admin@printflow.com</div></td>
+                  <td><span class="badge badge-purple">admin</span></td>
+                  <td style="font-weight:700">342</td>
+                  <td style="font-weight:700;color:var(--success)">₦3,120,000</td>
+                  <td>48</td>
+                  <td style="color:var(--success)">45</td>
+                </tr>
+                <tr>
+                  <td><div style="font-weight:600">John Staff</div><div class="text-xs text-muted">staff@printflow.com</div></td>
+                  <td><span class="badge badge-blue">staff</span></td>
+                  <td style="font-weight:700">247</td>
+                  <td style="font-weight:700;color:var(--success)">₦1,750,000</td>
+                  <td>32</td>
+                  <td style="color:var(--success)">29</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card animate delay-1">
+          <div class="card-header"><span class="card-title">Revenue by Staff</span></div>
+          <div class="card-body">
+            <div style="display:flex;align-items:flex-end;gap:16px;height:120px">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
+                <div style="width:100%;background:var(--primary);border-radius:8px 8px 0 0" title="₦3.12M" id="staffBar1"></div>
+                <span style="font-size:0.75rem;color:var(--muted)">Admin</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
+                <div style="width:100%;background:var(--primary-light);border-radius:8px 8px 0 0" title="₦1.75M" id="staffBar2"></div>
+                <span style="font-size:0.75rem;color:var(--muted)">Staff</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--text);color:var(--card);padding:12px 20px;border-radius:12px;font-size:0.8125rem;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999"></div>
+<script src="../assets/shared.js"></script>
+<script>
+const NAV=[{icon:'⊞',label:'Dashboard',href:'dashboard.html'},{icon:'🛍',label:'Sales & POS',href:'sales.html'},{icon:'🖨',label:'Print Jobs',href:'jobs.html'},{icon:'📦',label:'Inventory',href:'inventory.html'},{icon:'👥',label:'Customers',href:'customers.html'},{icon:'💳',label:'Transactions',href:'transactions.html'},{icon:'📊',label:'Reports',href:'reports.html'},{icon:'⚙️',label:'Settings',href:'settings.html'}];
+document.getElementById('sidebarNav').innerHTML=NAV.map(n=>`<a href="${n.href}" class="nav-item${n.label==='Reports'?' active':''}"><span>${n.icon}</span><span>${n.label}</span></a>`).join('');
+if(localStorage.getItem('pf_dark')==='1')document.documentElement.classList.add('dark');
+document.getElementById('darkToggle').onclick=()=>{const on=document.documentElement.classList.toggle('dark');localStorage.setItem('pf_dark',on?'1':'0')};
+document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')};
+document.getElementById('sidebarOverlay').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')};
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.transform='translateY(0)';t.style.opacity='1';setTimeout(()=>{t.style.transform='translateY(80px)';t.style.opacity='0'},3000)}
+
+function switchTab(tab,btn){
+  document.querySelectorAll('[id^="tab-"]').forEach(t=>t.style.display='none');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+tab).style.display='';
+  btn.classList.add('active');
+}
+
+// Revenue chart
+const days=Array.from({length:17},(_,i)=>i+1);
+const vals=[12,18,9,24,31,8,22,19,28,35,14,41,27,33,18,22,29];
+const maxV=Math.max(...vals);
+const chart=document.getElementById('revenueChart');
+const labels=document.getElementById('revenueLabels');
+vals.forEach((v,i)=>{
+  const pct=Math.round((v/maxV)*100);
+  const isToday=i===vals.length-1;
+  const bar=document.createElement('div');
+  bar.style.cssText=`flex:1;height:${pct}%;border-radius:5px 5px 0 0;background:${isToday?'var(--primary)':'var(--primary-light)'};transition:background 0.2s;cursor:pointer;position:relative`;
+  bar.title=`May ${i+1}: ₦${(v*10000).toLocaleString()}`;
+  bar.onmouseover=()=>bar.style.background='var(--primary)';
+  bar.onmouseout=()=>!isToday&&(bar.style.background='var(--primary-light)');
+  chart.appendChild(bar);
+});
+labels.innerHTML=days.filter((_,i)=>i%2===0).map(d=>`<span>${d}</span>`).join('');
+
+// Top customers
+const custs=[
+  {name:'Lagos University',orders:45,rev:1800000,pct:100},
+  {name:'FreshMart Superstore',orders:23,rev:920000,pct:51},
+  {name:'Adebayo Enterprises',orders:12,rev:450000,pct:25},
+  {name:'TechStart Nigeria',orders:8,rev:320000,pct:18},
+  {name:'Grace Okonkwo',orders:6,rev:150000,pct:8},
+];
+document.getElementById('topCustomers').innerHTML=custs.map((c,i)=>`
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+    <div style="width:26px;height:26px;background:var(--primary-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800;color:var(--primary);flex-shrink:0">${i+1}</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:0.8125rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.name}</div>
+      <div style="height:4px;background:var(--border);border-radius:2px;margin-top:5px"><div style="height:100%;width:${c.pct}%;background:var(--primary);border-radius:2px"></div></div>
+    </div>
+    <div style="font-size:0.75rem;font-weight:700;color:var(--primary);flex-shrink:0;white-space:nowrap">₦${(c.rev/1000).toFixed(0)}K</div>
+  </div>`).join('');
+
+// Services chart
+const svcs=[
+  {name:'A4 Color',val:184200,color:'#0A84FF'},
+  {name:'Spiral Bind',val:156000,color:'#34C759'},
+  {name:'Lamination',val:178000,color:'#FF9F0A'},
+  {name:'Bus. Cards',val:120000,color:'#BF5AF2'},
+  {name:'A4 BW',val:104200,color:'#00C7FF'},
+];
+const maxS=Math.max(...svcs.map(s=>s.val));
+const sc=document.getElementById('servicesChart');
+svcs.forEach(s=>{
+  const pct=Math.round((s.val/maxS)*100);
+  const b=document.createElement('div');
+  b.style.cssText=`flex:1;height:${pct}%;border-radius:6px 6px 0 0;background:${s.color};opacity:0.85;cursor:pointer;transition:opacity 0.2s`;
+  b.title=`${s.name}: ₦${s.val.toLocaleString()}`;
+  b.onmouseover=()=>b.style.opacity='1';
+  b.onmouseout=()=>b.style.opacity='0.85';
+  sc.appendChild(b);
+});
+document.getElementById('servicesLegend').innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:8px">${svcs.map(s=>`<div style="display:flex;align-items:center;gap:5px;font-size:0.7rem;color:var(--muted)"><div style="width:8px;height:8px;border-radius:2px;background:${s.color}"></div>${s.name}</div>`).join('')}</div>`;
+
+// Inventory report table
+const INV=[
+  {name:'A4 White Bond Paper',cat:'Paper',qty:'8 ream',min:10,cost:1500,val:12000,low:true},
+  {name:'A3 White Bond Paper',cat:'Paper',qty:'20 ream',min:5,cost:3000,val:60000,low:false},
+  {name:'Black Toner Cartridge',cat:'Ink & Toner',qty:'2 unit',min:3,cost:8000,val:16000,low:true},
+  {name:'Cyan Toner Cartridge',cat:'Ink & Toner',qty:'1 unit',min:2,cost:10000,val:10000,low:true},
+  {name:'Magenta Toner',cat:'Ink & Toner',qty:'5 unit',min:2,cost:10000,val:50000,low:false},
+  {name:'Yellow Toner',cat:'Ink & Toner',qty:'5 unit',min:2,cost:10000,val:50000,low:false},
+  {name:'A4 Spiral Binding',cat:'Binding',qty:'10 pack',min:3,cost:2000,val:20000,low:false},
+  {name:'A4 Glossy Photo Paper',cat:'Paper',qty:'15 pack',min:5,cost:3500,val:52500,low:false},
+  {name:'A4 Lamination Pouches',cat:'Lamination',qty:'12 pack',min:4,cost:3000,val:36000,low:false},
+];
+document.getElementById('invReportTable').innerHTML=INV.map(i=>`
+  <tr>
+    <td style="font-weight:600">${i.name}</td>
+    <td><span class="badge badge-gray">${i.cat}</span></td>
+    <td style="font-weight:700;color:${i.low?'var(--danger)':'var(--text)'}">${i.qty}</td>
+    <td class="text-muted">${i.min}</td>
+    <td>₦${i.cost.toLocaleString()}</td>
+    <td style="font-weight:600">₦${i.val.toLocaleString()}</td>
+    <td>${i.low?'<span class="badge badge-red">Low</span>':'<span class="badge badge-green">OK</span>'}</td>
+  </tr>`).join('');
+
+// Category chart
+const cats=[{n:'Paper',v:124500},{n:'Ink/Toner',v:126000},{n:'Binding',v:20000},{n:'Lamination',v:36000},{n:'Finishing',v:0}];
+const maxC=Math.max(...cats.map(c=>c.v));
+const cc=document.getElementById('catChart');
+const cl=document.getElementById('catLabels');
+const catColors=['#0A84FF','#34C759','#FF9F0A','#BF5AF2','#FF3B30'];
+cats.forEach((c,i)=>{
+  const pct=Math.round((c.v/maxC)*100)||2;
+  const b=document.createElement('div');
+  b.style.cssText=`flex:1;height:${pct}%;border-radius:6px 6px 0 0;background:${catColors[i]};opacity:0.8;cursor:pointer`;
+  b.title=`${c.n}: ₦${c.v.toLocaleString()}`;
+  cc.appendChild(b);
+});
+cl.innerHTML=cats.map(c=>`<span>${c.n}</span>`).join('');
+
+// Staff bars
+document.getElementById('staffBar1').style.height='100%';
+document.getElementById('staffBar1').style.background='var(--primary)';
+document.getElementById('staffBar2').style.height='56%';
+
+window.addEventListener('load',()=>{
+  document.getElementById('staffBar1').style.transition='height 0.8s ease';
+  document.getElementById('staffBar2').style.transition='height 0.8s ease';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintFlow — Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">🖨</div><span class="logo-text">PrintFlow</span></div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user"><div class="user-row"><div class="avatar">SA</div><div class="user-info"><div class="user-name">System Admin</div><div class="user-role">Administrator</div></div></div></div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="topbar-btn menu-btn" id="menuBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="topbar-spacer"></div>
+      <button class="topbar-btn" id="darkToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg></button>
+      <button class="topbar-btn notif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="avatar">SA</div>
+    </header>
+    <main class="page-content">
+
+      <div class="page-header animate">
+        <div>
+          <div class="page-title">Settings</div>
+          <div class="page-subtitle">Manage your PrintFlow configuration</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs animate delay-1">
+        <button class="tab active" onclick="switchTab('staff',this)">👥 Staff</button>
+        <button class="tab" onclick="switchTab('services',this)">🖨 Print Services</button>
+        <button class="tab" onclick="switchTab('branch',this)">🏢 Branch</button>
+        <button class="tab" onclick="switchTab('password',this)">🔒 Password</button>
+      </div>
+
+      <!-- STAFF TAB -->
+      <div id="tab-staff">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+          <button class="btn btn-primary" onclick="openModal('addStaffModal')">+ Add Staff</button>
+        </div>
+        <div class="card animate delay-2">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Role</th><th>Phone</th><th>Last Login</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody id="staffTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES TAB -->
+      <div id="tab-services" style="display:none">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+          <button class="btn btn-primary" onclick="openModal('addServiceModal')">+ Add Service</button>
+        </div>
+        <div class="card animate">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Service Name</th><th>Category</th><th>Base Price</th><th>Per Unit</th><th>Unit</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody id="servicesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRANCH TAB -->
+      <div id="tab-branch" style="display:none">
+        <div class="card animate" style="max-width:480px;padding:28px">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+            <div style="width:52px;height:52px;background:var(--primary-light);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px">🏢</div>
+            <div>
+              <div style="font-size:1.05rem;font-weight:700">Main Branch</div>
+              <div class="text-sm text-muted">Your active branch</div>
+            </div>
+          </div>
+          <div style="background:var(--bg);border-radius:14px;padding:16px;margin-bottom:16px">
+            <div class="form-group">
+              <label class="label">Branch Name</label>
+              <input class="input" value="Main Branch">
+            </div>
+            <div class="form-group">
+              <label class="label">Address</label>
+              <input class="input" value="123 Print Street, Lagos, Nigeria">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="label">Phone</label>
+                <input class="input" value="+234 800 000 0000">
+              </div>
+              <div class="form-group">
+                <label class="label">Email</label>
+                <input class="input" value="main@printflow.com">
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--bg);border-radius:14px;padding:16px;margin-bottom:16px">
+            <div class="label" style="margin-bottom:10px">Logged in as</div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="avatar lg">SA</div>
+              <div>
+                <div style="font-weight:700">System Admin</div>
+                <div class="text-sm text-muted">admin@printflow.com</div>
+                <span class="badge badge-purple" style="margin-top:6px">admin</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Branch settings saved!')">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- PASSWORD TAB -->
+      <div id="tab-password" style="display:none">
+        <div class="card animate" style="max-width:380px;padding:28px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+            <div style="width:42px;height:42px;background:var(--primary-light);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px">🔒</div>
+            <div style="font-size:1rem;font-weight:700">Change Password</div>
+          </div>
+          <div class="form-group">
+            <label class="label">Current Password</label>
+            <input type="password" class="input" id="curPw" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label class="label">New Password</label>
+            <input type="password" class="input" id="newPw" placeholder="Min 8 characters">
+          </div>
+          <div class="form-group">
+            <label class="label">Confirm New Password</label>
+            <input type="password" class="input" id="confPw" placeholder="••••••••">
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="changePw()">Update Password</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Add Staff Modal -->
+<div class="modal-overlay" id="addStaffModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-head">
+      <span class="modal-title" id="staffModalTitle">Add Staff Member</span>
+      <button class="modal-close" onclick="closeModal('addStaffModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="label">Full Name *</label>
+        <input class="input" id="sName" placeholder="Staff full name">
+      </div>
+      <div class="form-group" id="emailGroup">
+        <label class="label">Email *</label>
+        <input class="input" id="sEmail" placeholder="email@example.com">
+      </div>
+      <div class="form-group" id="pwGroup">
+        <label class="label">Password *</label>
+        <input class="input" type="password" id="sPw" placeholder="Min 8 characters">
+      </div>
+      <div class="form-group">
+        <label class="label">Phone</label>
+        <input class="input" id="sPhone" placeholder="+234...">
+      </div>
+      <div class="form-group">
+        <label class="label">Role</label>
+        <select class="input" id="sRole"><option value="staff">Staff</option><option value="admin">Admin</option></select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('addStaffModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveStaff()" id="saveStaffBtn">Create Staff</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Service Modal -->
+<div class="modal-overlay" id="addServiceModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="serviceModalTitle">Add Print Service</span>
+      <button class="modal-close" onclick="closeModal('addServiceModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="label">Service Name *</label>
+        <input class="input" id="svName" placeholder="e.g. A4 Color Print">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="label">Category</label>
+          <select class="input" id="svCat">
+            <option value="printing">Printing</option>
+            <option value="finishing">Finishing</option>
+            <option value="specialty">Specialty</option>
+            <option value="large_format">Large Format</option>
+            <option value="service">Service</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label">Unit</label>
+          <select class="input" id="svUnit">
+            <option>page</option><option>piece</option><option>sheet</option><option>sqm</option><option>batch</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="label">Base Price (₦) *</label>
+          <input class="input" type="number" id="svBase" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="label">Price Per Unit (₦)</label>
+          <input class="input" type="number" id="svPpu" placeholder="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="label">Description</label>
+        <input class="input" id="svDesc" placeholder="Brief description">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('addServiceModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveService()" id="saveServiceBtn">Add Service</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--text);color:var(--card);padding:12px 20px;border-radius:12px;font-size:0.8125rem;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999"></div>
+<script src="../assets/shared.js"></script>
+<script>
+const NAV=[{icon:'⊞',label:'Dashboard',href:'dashboard.html'},{icon:'🛍',label:'Sales & POS',href:'sales.html'},{icon:'🖨',label:'Print Jobs',href:'jobs.html'},{icon:'📦',label:'Inventory',href:'inventory.html'},{icon:'👥',label:'Customers',href:'customers.html'},{icon:'💳',label:'Transactions',href:'transactions.html'},{icon:'📊',label:'Reports',href:'reports.html'},{icon:'⚙️',label:'Settings',href:'settings.html'}];
+document.getElementById('sidebarNav').innerHTML=NAV.map(n=>`<a href="${n.href}" class="nav-item${n.label==='Settings'?' active':''}"><span>${n.icon}</span><span>${n.label}</span></a>`).join('');
+if(localStorage.getItem('pf_dark')==='1')document.documentElement.classList.add('dark');
+document.getElementById('darkToggle').onclick=()=>{const on=document.documentElement.classList.toggle('dark');localStorage.setItem('pf_dark',on?'1':'0')};
+document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')};
+document.getElementById('sidebarOverlay').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')};
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.transform='translateY(0)';t.style.opacity='1';setTimeout(()=>{t.style.transform='translateY(80px)';t.style.opacity='0'},3000)}
+function switchTab(tab,btn){document.querySelectorAll('[id^="tab-"]').forEach(t=>t.style.display='none');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+tab).style.display='';btn.classList.add('active')}
+
+let STAFF=[
+  {id:1,name:'System Admin',email:'admin@printflow.com',role:'admin',phone:'+234 800 000 0001',login:'May 17, 2024',active:true},
+  {id:2,name:'John Staff',email:'staff@printflow.com',role:'staff',phone:'+234 800 000 0002',login:'May 17, 2024',active:true},
+];
+
+let editStaffId=null;
+
+function renderStaff(){
+  document.getElementById('staffTable').innerHTML=STAFF.map(s=>`
+    <tr>
+      <td style="font-weight:600">${s.name}${s.id===1?' <span style="font-size:0.65rem;color:var(--primary);font-weight:600">(you)</span>':''}</td>
+      <td class="text-muted">${s.email}</td>
+      <td><span class="badge ${s.role==='admin'?'badge-purple':'badge-blue'}">${s.role}</span></td>
+      <td class="text-muted">${s.phone||'—'}</td>
+      <td class="text-muted" style="font-size:0.75rem">${s.login}</td>
+      <td><span class="badge ${s.active?'badge-green':'badge-red'}">${s.active?'Active':'Inactive'}</span></td>
+      <td>
+        <div style="display:flex;gap:4px">
+          <button onclick="editStaff(${s.id})" style="background:none;border:none;cursor:pointer;color:var(--muted);padding:4px 6px;border-radius:7px;font-size:13px">✏️</button>
+          ${s.id!==1?`<button onclick="toggleStaff(${s.id})" style="background:none;border:none;cursor:pointer;color:var(--muted);padding:4px 6px;border-radius:7px;font-size:13px" title="${s.active?'Deactivate':'Activate'}">${s.active?'🟢':'⚫'}</button>`:''}
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function editStaff(id){
+  const s=STAFF.find(x=>x.id===id);
+  editStaffId=id;
+  document.getElementById('staffModalTitle').textContent='Edit: '+s.name;
+  document.getElementById('sName').value=s.name;
+  document.getElementById('sEmail').value=s.email;
+  document.getElementById('sPhone').value=s.phone||'';
+  document.getElementById('sRole').value=s.role;
+  document.getElementById('emailGroup').style.display='none';
+  document.getElementById('pwGroup').style.display='none';
+  document.getElementById('saveStaffBtn').textContent='Save Changes';
+  openModal('addStaffModal');
+}
+
+function saveStaff(){
+  const name=document.getElementById('sName').value.trim();
+  if(!name){showToast('Name is required');return;}
+  if(editStaffId){
+    const s=STAFF.find(x=>x.id===editStaffId);
+    s.name=name;s.phone=document.getElementById('sPhone').value;s.role=document.getElementById('sRole').value;
+    showToast('Staff updated!');
+  }else{
+    const email=document.getElementById('sEmail').value.trim();
+    if(!email){showToast('Email is required');return;}
+    STAFF.push({id:Date.now(),name,email,role:document.getElementById('sRole').value,phone:document.getElementById('sPhone').value,login:'Never',active:true});
+    showToast('Staff member created!');
+  }
+  closeModal('addStaffModal');
+  editStaffId=null;
+  document.getElementById('staffModalTitle').textContent='Add Staff Member';
+  document.getElementById('emailGroup').style.display='';
+  document.getElementById('pwGroup').style.display='';
+  document.getElementById('saveStaffBtn').textContent='Create Staff';
+  renderStaff();
+}
+
+function toggleStaff(id){
+  const s=STAFF.find(x=>x.id===id);s.active=!s.active;
+  showToast(`${s.name} ${s.active?'activated':'deactivated'}`);renderStaff();
+}
+
+let SERVICES=[
+  {id:1,name:'A4 Black & White Print',cat:'printing',base:20,ppu:20,unit:'page',active:true},
+  {id:2,name:'A4 Color Print',cat:'printing',base:100,ppu:100,unit:'page',active:true},
+  {id:3,name:'A3 Black & White Print',cat:'printing',base:40,ppu:40,unit:'page',active:true},
+  {id:4,name:'A3 Color Print',cat:'printing',base:200,ppu:200,unit:'page',active:true},
+  {id:5,name:'A4 Lamination',cat:'finishing',base:200,ppu:200,unit:'piece',active:true},
+  {id:6,name:'A3 Lamination',cat:'finishing',base:400,ppu:400,unit:'piece',active:true},
+  {id:7,name:'Spiral Binding',cat:'finishing',base:500,ppu:500,unit:'piece',active:true},
+  {id:8,name:'Business Cards (100 pcs)',cat:'specialty',base:5000,ppu:5000,unit:'batch',active:true},
+  {id:9,name:'Banner Printing (per sqm)',cat:'large_format',base:3000,ppu:3000,unit:'sqm',active:true},
+  {id:10,name:'Sticker Printing A4',cat:'specialty',base:1500,ppu:1500,unit:'sheet',active:true},
+  {id:11,name:'Photocopy A4',cat:'printing',base:15,ppu:15,unit:'page',active:true},
+  {id:12,name:'Scanning (per page)',cat:'service',base:50,ppu:50,unit:'page',active:true},
+];
+
+let editServiceId=null;
+const catLabels={printing:'Printing',finishing:'Finishing',specialty:'Specialty',large_format:'Large Format',service:'Service'};
+
+function renderServices(){
+  document.getElementById('servicesTable').innerHTML=SERVICES.map(s=>`
+    <tr>
+      <td style="font-weight:600">${s.name}</td>
+      <td><span class="badge badge-gray">${catLabels[s.cat]||s.cat}</span></td>
+      <td style="color:var(--primary);font-weight:700">₦${s.base.toLocaleString()}</td>
+      <td>${s.ppu?'₦'+s.ppu.toLocaleString():'—'}</td>
+      <td class="text-muted">${s.unit}</td>
+      <td><span class="badge ${s.active?'badge-green':'badge-gray'}">${s.active?'Active':'Disabled'}</span></td>
+      <td>
+        <div style="display:flex;gap:4px">
+          <button onclick="editService(${s.id})" style="background:none;border:none;cursor:pointer;color:var(--muted);padding:4px 6px;border-radius:7px;font-size:13px">✏️</button>
+          <button onclick="toggleService(${s.id})" style="background:none;border:none;cursor:pointer;color:var(--muted);padding:4px 6px;border-radius:7px;font-size:13px">${s.active?'🟢':'⚫'}</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function editService(id){
+  const s=SERVICES.find(x=>x.id===id);
+  editServiceId=id;
+  document.getElementById('serviceModalTitle').textContent='Edit: '+s.name;
+  document.getElementById('svName').value=s.name;
+  document.getElementById('svCat').value=s.cat;
+  document.getElementById('svUnit').value=s.unit;
+  document.getElementById('svBase').value=s.base;
+  document.getElementById('svPpu').value=s.ppu||'';
+  document.getElementById('svDesc').value='';
+  document.getElementById('saveServiceBtn').textContent='Save Changes';
+  openModal('addServiceModal');
+}
+
+function saveService(){
+  const name=document.getElementById('svName').value.trim();
+  const base=+document.getElementById('svBase').value;
+  if(!name||!base){showToast('Name and base price required');return;}
+  if(editServiceId){
+    const s=SERVICES.find(x=>x.id===editServiceId);
+    s.name=name;s.cat=document.getElementById('svCat').value;
+    s.unit=document.getElementById('svUnit').value;
+    s.base=base;s.ppu=+document.getElementById('svPpu').value||0;
+    showToast('Service updated!');
+  }else{
+    SERVICES.push({id:Date.now(),name,cat:document.getElementById('svCat').value,base,ppu:+document.getElementById('svPpu').value||0,unit:document.getElementById('svUnit').value,active:true});
+    showToast('Service added!');
+  }
+  closeModal('addServiceModal');editServiceId=null;
+  document.getElementById('serviceModalTitle').textContent='Add Print Service';
+  document.getElementById('saveServiceBtn').textContent='Add Service';
+  renderServices();
+}
+
+function toggleService(id){
+  const s=SERVICES.find(x=>x.id===id);s.active=!s.active;
+  showToast(`${s.name} ${s.active?'enabled':'disabled'}`);renderServices();
+}
+
+function changePw(){
+  const cur=document.getElementById('curPw').value;
+  const nw=document.getElementById('newPw').value;
+  const cf=document.getElementById('confPw').value;
+  if(!cur||!nw||!cf){showToast('Fill in all fields');return;}
+  if(nw!==cf){showToast('Passwords do not match');return;}
+  if(nw.length<8){showToast('Password must be at least 8 characters');return;}
+  showToast('Password updated successfully!');
+  document.getElementById('curPw').value='';
+  document.getElementById('newPw').value='';
+  document.getElementById('confPw').value='';
+}
+
+renderStaff();
+renderServices();
+</script>
+</body>
+</html>

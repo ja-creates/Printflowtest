@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintFlow — Transactions</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">🖨</div><span class="logo-text">PrintFlow</span></div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user"><div class="user-row"><div class="avatar">SA</div><div class="user-info"><div class="user-name">System Admin</div><div class="user-role">Administrator</div></div></div></div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="topbar-btn menu-btn" id="menuBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="topbar-spacer"></div>
+      <button class="topbar-btn" id="darkToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg></button>
+      <button class="topbar-btn notif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="avatar">SA</div>
+    </header>
+    <main class="page-content">
+
+      <div class="page-header animate">
+        <div>
+          <div class="page-title">Transactions</div>
+          <div class="page-subtitle">All payments, expenses and refunds</div>
+        </div>
+        <div class="page-actions">
+          <select class="input" style="width:130px;font-size:0.8125rem"><option>All Types</option><option>Payments</option><option>Expenses</option><option>Refunds</option></select>
+          <select class="input" style="width:140px;font-size:0.8125rem"><option>All Methods</option><option>Cash</option><option>Card</option><option>Mobile Money</option><option>Bank Transfer</option></select>
+          <input type="date" class="input" style="width:150px;font-size:0.8125rem">
+          <button class="btn btn-primary" onclick="openModal('expenseModal')">+ Log Expense</button>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="grid-3 mb-24 animate delay-1">
+        <div class="card card-pad">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+            <div class="stat-icon bg-green" style="margin:0;width:36px;height:36px;font-size:15px">↑</div>
+            <span class="text-sm text-muted">Money In</span>
+          </div>
+          <div style="font-size:1.4rem;font-weight:800;color:var(--success)" id="moneyIn">₦0</div>
+          <div class="text-xs text-muted mt-4">From payments today</div>
+        </div>
+        <div class="card card-pad">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+            <div class="stat-icon bg-red" style="margin:0;width:36px;height:36px;font-size:15px">↓</div>
+            <span class="text-sm text-muted">Money Out</span>
+          </div>
+          <div style="font-size:1.4rem;font-weight:800;color:var(--danger)" id="moneyOut">₦0</div>
+          <div class="text-xs text-muted mt-4">Expenses & refunds</div>
+        </div>
+        <div class="card card-pad">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+            <div class="stat-icon bg-blue" style="margin:0;width:36px;height:36px;font-size:15px">⇅</div>
+            <span class="text-sm text-muted">Net Flow</span>
+          </div>
+          <div style="font-size:1.4rem;font-weight:800;" id="netFlow" class="text-primary">₦0</div>
+          <div class="text-xs text-muted mt-4">Net for this period</div>
+        </div>
+      </div>
+
+      <!-- Transactions Table -->
+      <div class="card animate delay-2">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Customer / Description</th><th>Invoice</th><th>Method</th><th>Amount</th><th>Processed By</th><th>Date & Time</th></tr>
+            </thead>
+            <tbody id="txnTable"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--border)">
+          <span class="text-xs text-muted">Showing 1–12 of 328</span>
+          <div style="display:flex;gap:4px">
+            <button class="btn btn-secondary btn-sm">Prev</button>
+            <button class="btn btn-primary btn-sm">1</button>
+            <button class="btn btn-secondary btn-sm">2</button>
+            <button class="btn btn-secondary btn-sm">Next</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Log Expense Modal -->
+<div class="modal-overlay" id="expenseModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-head">
+      <span class="modal-title">Log Expense</span>
+      <button class="modal-close" onclick="closeModal('expenseModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="label">Category</label>
+        <select class="input"><option>Select category</option><option>Supplies</option><option>Maintenance</option><option>Utilities</option><option>Salary</option><option>Transport</option><option>Marketing</option><option>Rent</option><option>Other</option></select>
+      </div>
+      <div class="form-group">
+        <label class="label">Description *</label>
+        <input class="input" id="expDesc" placeholder="What was this expense for?">
+      </div>
+      <div class="form-group">
+        <label class="label">Amount (₦) *</label>
+        <input class="input" type="number" id="expAmt" placeholder="0.00">
+      </div>
+      <div class="form-group">
+        <label class="label">Payment Method</label>
+        <select class="input"><option>Cash</option><option>Card</option><option>Bank Transfer</option><option>Mobile Money</option></select>
+      </div>
+      <div class="form-group">
+        <label class="label">Date</label>
+        <input class="input" type="date" id="expDate">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('expenseModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="logExpense()">Log Expense</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--text);color:var(--card);padding:12px 20px;border-radius:12px;font-size:0.8125rem;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999"></div>
+<script src="../assets/shared.js"></script>
+<script>
+const NAV=[{icon:'⊞',label:'Dashboard',href:'dashboard.html'},{icon:'🛍',label:'Sales & POS',href:'sales.html'},{icon:'🖨',label:'Print Jobs',href:'jobs.html'},{icon:'📦',label:'Inventory',href:'inventory.html'},{icon:'👥',label:'Customers',href:'customers.html'},{icon:'💳',label:'Transactions',href:'transactions.html'},{icon:'📊',label:'Reports',href:'reports.html'},{icon:'⚙️',label:'Settings',href:'settings.html'}];
+document.getElementById('sidebarNav').innerHTML=NAV.map(n=>`<a href="${n.href}" class="nav-item${n.label==='Transactions'?' active':''}"><span>${n.icon}</span><span>${n.label}</span></a>`).join('');
+if(localStorage.getItem('pf_dark')==='1')document.documentElement.classList.add('dark');
+document.getElementById('darkToggle').onclick=()=>{const on=document.documentElement.classList.toggle('dark');localStorage.setItem('pf_dark',on?'1':'0')};
+document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')};
+document.getElementById('sidebarOverlay').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')};
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.transform='translateY(0)';t.style.opacity='1';setTimeout(()=>{t.style.transform='translateY(80px)';t.style.opacity='0'},3000)}
+
+const TXNS=[
+  {type:'payment',name:'Lagos University',inv:'INV-2024-0023',method:'Bank Transfer',amount:180000,by:'System Admin',date:'May 17, 2024 09:14'},
+  {type:'payment',name:'TechStart Nigeria',inv:'INV-2024-0022',method:'Card',amount:45000,by:'John Staff',date:'May 17, 2024 08:52'},
+  {type:'expense',name:'A4 Paper Restock',inv:'EXP-2024-042',method:'Cash',amount:35000,by:'System Admin',date:'May 17, 2024 08:00'},
+  {type:'payment',name:'Walk-in Customer',inv:'INV-2024-0021',method:'Cash',amount:2500,by:'John Staff',date:'May 17, 2024 07:45'},
+  {type:'payment',name:'FreshMart Superstore',inv:'INV-2024-0020',method:'Cash',amount:50000,by:'John Staff',date:'May 16, 2024 16:30'},
+  {type:'expense',name:'Ink Cartridges (4x)',inv:'EXP-2024-041',method:'Cash',amount:48000,by:'System Admin',date:'May 16, 2024 14:00'},
+  {type:'payment',name:'Grace Okonkwo',inv:'INV-2024-0019',method:'Mobile Money',amount:12500,by:'John Staff',date:'May 16, 2024 11:20'},
+  {type:'payment',name:'Lagos University',inv:'INV-2024-0016',method:'Bank Transfer',amount:240000,by:'System Admin',date:'May 14, 2024 10:05'},
+  {type:'expense',name:'Machine Maintenance',inv:'EXP-2024-040',method:'Cash',amount:25000,by:'System Admin',date:'May 14, 2024 09:00'},
+  {type:'refund',name:'Walk-in Customer',inv:'INV-2024-0013',method:'Cash',amount:1500,by:'System Admin',date:'May 13, 2024 15:30'},
+  {type:'payment',name:'TechStart Nigeria',inv:'INV-2024-0015',method:'Card',amount:14000,by:'John Staff',date:'May 14, 2024 13:45'},
+  {type:'expense',name:'Electricity Bill',inv:'EXP-2024-039',method:'Bank Transfer',amount:18000,by:'System Admin',date:'May 12, 2024 10:00'},
+];
+
+const methodBadge={Cash:'badge-green',Card:'badge-blue','Mobile Money':'badge-orange','Bank Transfer':'badge-purple','Other':'badge-gray'};
+
+let totalIn=0,totalOut=0;
+TXNS.forEach(t=>{if(t.type==='payment')totalIn+=t.amount;else totalOut+=t.amount;});
+document.getElementById('moneyIn').textContent='₦'+totalIn.toLocaleString();
+document.getElementById('moneyOut').textContent='₦'+totalOut.toLocaleString();
+const net=totalIn-totalOut;
+document.getElementById('netFlow').textContent='₦'+Math.abs(net).toLocaleString();
+document.getElementById('netFlow').style.color=net>=0?'var(--success)':'var(--danger)';
+
+document.getElementById('txnTable').innerHTML=TXNS.map(t=>`
+  <tr>
+    <td>
+      <div style="width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:${t.type==='payment'?'var(--success-light)':t.type==='expense'?'var(--danger-light)':'var(--purple-light)'};font-size:14px">
+        ${t.type==='payment'?'↑':t.type==='expense'?'↓':'↩'}
+      </div>
+    </td>
+    <td style="font-weight:600">${t.name}<br><span class="text-xs text-muted" style="font-weight:400">${t.type==='expense'?'Expense':t.type==='refund'?'Refund':'Payment'}</span></td>
+    <td><span class="font-mono" style="font-size:0.72rem;color:var(--primary)">${t.inv}</span></td>
+    <td><span class="badge ${methodBadge[t.method]||'badge-gray'}">${t.method}</span></td>
+    <td style="font-size:0.9375rem;font-weight:800;color:${t.type==='payment'?'var(--success)':'var(--danger)'}">${t.type==='payment'?'+':'−'}₦${t.amount.toLocaleString()}</td>
+    <td class="text-muted text-sm">${t.by}</td>
+    <td class="text-muted" style="font-size:0.75rem">${t.date}</td>
+  </tr>`).join('');
+
+document.getElementById('expDate').valueAsDate=new Date();
+function logExpense(){
+  const d=document.getElementById('expDesc').value.trim();
+  const a=document.getElementById('expAmt').value;
+  if(!d||!a){showToast('Fill in description and amount');return;}
+  showToast('Expense logged: ₦'+Number(a).toLocaleString());
+  closeModal('expenseModal');
+  document.getElementById('expDesc').value='';
+  document.getElementById('expAmt').value='';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintFlow — Sales & POS</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">🖨</div><span class="logo-text">PrintFlow</span></div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user"><div class="user-row"><div class="avatar">SA</div><div class="user-info"><div class="user-name">System Admin</div><div class="user-role">Administrator</div></div></div></div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="topbar-btn menu-btn" id="menuBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="topbar-spacer"></div>
+      <button class="topbar-btn" id="darkToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg></button>
+      <button class="topbar-btn notif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="avatar">SA</div>
+    </header>
+    <main class="page-content">
+
+      <div class="page-header animate">
+        <div>
+          <div class="page-title">Sales & POS</div>
+          <div class="page-subtitle">589 total transactions this month</div>
+        </div>
+        <div class="page-actions">
+          <div class="search-wrap" style="width:200px">
+            <span class="search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input class="input" placeholder="Invoice, customer..." style="font-size:0.8125rem">
+          </div>
+          <select class="input" style="width:130px;font-size:0.8125rem"><option>All Status</option><option>Paid</option><option>Pending</option><option>Partial</option><option>Cancelled</option></select>
+          <input type="date" class="input" style="width:150px;font-size:0.8125rem">
+          <button class="btn btn-primary" onclick="openModal('createSaleModal')">+ New Sale</button>
+        </div>
+      </div>
+
+      <!-- Summary mini cards -->
+      <div class="grid-3 mb-24 animate delay-1">
+        <div class="card card-pad">
+          <div class="text-xs text-muted mb-4">Today's Sales</div>
+          <div style="font-size:1.4rem;font-weight:800;color:var(--success)">₦184,500</div>
+          <div class="text-xs text-muted mt-4">23 invoices</div>
+        </div>
+        <div class="card card-pad">
+          <div class="text-xs text-muted mb-4">Outstanding Balance</div>
+          <div style="font-size:1.4rem;font-weight:800;color:var(--danger)">₦42,000</div>
+          <div class="text-xs text-muted mt-4">5 unpaid invoices</div>
+        </div>
+        <div class="card card-pad">
+          <div class="text-xs text-muted mb-4">Avg Order Value</div>
+          <div style="font-size:1.4rem;font-weight:800;color:var(--primary)">₦8,022</div>
+          <div class="text-xs text-muted mt-4">This month</div>
+        </div>
+      </div>
+
+      <!-- Sales Table -->
+      <div class="card animate delay-2">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice</th><th>Customer</th><th>Items</th><th>Total</th><th>Paid</th><th>Balance</th><th>Method</th><th>Status</th><th>Date</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="salesTable"></tbody>
+          </table>
+        </div>
+        <!-- Pagination -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--border)">
+          <span class="text-xs text-muted">Showing 1–15 of 589</span>
+          <div style="display:flex;gap:4px">
+            <button class="btn btn-secondary btn-sm">Prev</button>
+            <button class="btn btn-primary btn-sm">1</button>
+            <button class="btn btn-secondary btn-sm">2</button>
+            <button class="btn btn-secondary btn-sm">3</button>
+            <button class="btn btn-secondary btn-sm">Next</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Create Sale Modal -->
+<div class="modal-overlay" id="createSaleModal">
+  <div class="modal lg">
+    <div class="modal-head">
+      <span class="modal-title">New Sale</span>
+      <button class="modal-close" onclick="closeModal('createSaleModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:20px">
+        <!-- Left: Cart -->
+        <div>
+          <div class="form-group">
+            <label class="label">Customer</label>
+            <select class="input"><option>Walk-in Customer</option><option>TechStart Nigeria</option><option>Lagos University</option><option>Grace Okonkwo</option><option>FreshMart Superstore</option><option>Adebayo Enterprises</option></select>
+          </div>
+          <div class="form-group">
+            <label class="label">Quick Add Service</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap" id="quickServices"></div>
+          </div>
+          <div class="form-group">
+            <label class="label">Items (<span id="cartCount">0</span>)</label>
+            <div id="cartItems">
+              <div style="border:2px dashed var(--border);border-radius:12px;padding:24px;text-align:center;font-size:0.8125rem;color:var(--muted)">Add services above or click + Custom Item</div>
+            </div>
+            <button onclick="addCustomItem()" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;justify-content:center">+ Custom Item</button>
+          </div>
+          <div class="form-group">
+            <label class="label">Notes</label>
+            <textarea class="input" rows="2" placeholder="Notes..."></textarea>
+          </div>
+        </div>
+        <!-- Right: Summary -->
+        <div>
+          <div style="background:var(--bg);border-radius:16px;padding:18px;margin-bottom:14px">
+            <div style="font-size:0.875rem;font-weight:700;margin-bottom:14px">Order Summary</div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8125rem;margin-bottom:8px"><span class="text-muted">Subtotal</span><span id="summSubtotal">₦0</span></div>
+            <div class="form-group">
+              <label class="label">Discount</label>
+              <div style="display:flex;gap:6px">
+                <select class="input" style="width:70px" id="discType"><option value="pct">%</option><option value="fix">₦</option></select>
+                <input class="input" type="number" id="discVal" placeholder="0" oninput="calcTotal()">
+              </div>
+              <div id="discLine" class="text-xs text-success mt-4" style="display:none"></div>
+            </div>
+            <div class="form-group">
+              <label class="label">VAT / Tax (%)</label>
+              <input class="input" type="number" id="taxRate" value="0" oninput="calcTotal()">
+              <div id="taxLine" class="text-xs text-muted mt-4" style="display:none"></div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:4px;display:flex;justify-content:space-between;font-weight:800;font-size:1rem">
+              <span>Total</span><span class="text-primary" id="summTotal">₦0</span>
+            </div>
+          </div>
+          <div style="background:var(--bg);border-radius:16px;padding:18px">
+            <div style="font-size:0.875rem;font-weight:700;margin-bottom:14px">Payment</div>
+            <div class="form-group">
+              <label class="label">Method</label>
+              <select class="input"><option>Cash</option><option>Card</option><option>Mobile Money</option><option>Bank Transfer</option></select>
+            </div>
+            <div class="form-group">
+              <label class="label">Amount Paid (₦)</label>
+              <input class="input" type="number" id="amtPaid" placeholder="0.00" oninput="calcBalance()">
+            </div>
+            <div id="balanceLine" style="display:flex;justify-content:space-between;font-size:0.8125rem;display:none">
+              <span class="text-muted">Balance</span><span class="text-danger font-bold" id="balanceAmt">₦0</span>
+            </div>
+            <div style="display:flex;gap:6px;margin-top:10px">
+              <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center" onclick="payFull()">Full Amount</button>
+              <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center" onclick="document.getElementById('amtPaid').value=''">Pay Later</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('createSaleModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="createSale()" id="createSaleBtn">Create Sale · ₦0</button>
+    </div>
+  </div>
+</div>
+
+<!-- Invoice View Modal -->
+<div class="modal-overlay" id="invoiceModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="invoiceTitle">Invoice</span>
+      <button class="modal-close" onclick="closeModal('invoiceModal')">✕</button>
+    </div>
+    <div class="modal-body" id="invoiceBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('invoiceModal')">Close</button>
+      <button class="btn btn-primary" onclick="showToast('Payment recorded!');closeModal('invoiceModal')">💳 Record Payment</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--text);color:var(--card);padding:12px 20px;border-radius:12px;font-size:0.8125rem;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999"></div>
+
+<script src="../assets/shared.js"></script>
+<script>
+const NAV=[{icon:'⊞',label:'Dashboard',href:'dashboard.html'},{icon:'🛍',label:'Sales & POS',href:'sales.html'},{icon:'🖨',label:'Print Jobs',href:'jobs.html'},{icon:'📦',label:'Inventory',href:'inventory.html'},{icon:'👥',label:'Customers',href:'customers.html'},{icon:'💳',label:'Transactions',href:'transactions.html'},{icon:'📊',label:'Reports',href:'reports.html'},{icon:'⚙️',label:'Settings',href:'settings.html'}];
+document.getElementById('sidebarNav').innerHTML=NAV.map(n=>`<a href="${n.href}" class="nav-item${n.label==='Sales & POS'?' active':''}"><span>${n.icon}</span><span>${n.label}</span></a>`).join('');
+if(localStorage.getItem('pf_dark')==='1')document.documentElement.classList.add('dark');
+document.getElementById('darkToggle').onclick=()=>{const on=document.documentElement.classList.toggle('dark');localStorage.setItem('pf_dark',on?'1':'0')};
+document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')};
+document.getElementById('sidebarOverlay').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')};
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.transform='translateY(0)';t.style.opacity='1';setTimeout(()=>{t.style.transform='translateY(80px)';t.style.opacity='0'},3000)}
+
+// Sales data
+const SALES=[
+  {inv:'INV-2024-0023',cust:'Lagos University',items:3,total:180000,paid:180000,bal:0,method:'Bank Transfer',status:'paid',date:'May 17, 2024'},
+  {inv:'INV-2024-0022',cust:'TechStart Nigeria',items:2,total:45000,paid:45000,bal:0,method:'Card',status:'paid',date:'May 17, 2024'},
+  {inv:'INV-2024-0021',cust:'Walk-in',items:1,total:2500,paid:2500,bal:0,method:'Cash',status:'paid',date:'May 17, 2024'},
+  {inv:'INV-2024-0020',cust:'FreshMart Superstore',items:4,total:92000,paid:50000,bal:42000,method:'Cash',status:'partially_paid',date:'May 16, 2024'},
+  {inv:'INV-2024-0019',cust:'Grace Okonkwo',items:2,total:12500,paid:12500,bal:0,method:'Mobile Money',status:'paid',date:'May 16, 2024'},
+  {inv:'INV-2024-0018',cust:'Adebayo Enterprises',items:5,total:67000,paid:0,bal:67000,method:'—',status:'pending',date:'May 15, 2024'},
+  {inv:'INV-2024-0017',cust:'Walk-in',items:1,total:1500,paid:1500,bal:0,method:'Cash',status:'paid',date:'May 15, 2024'},
+  {inv:'INV-2024-0016',cust:'Lagos University',items:6,total:240000,paid:240000,bal:0,method:'Bank Transfer',status:'paid',date:'May 14, 2024'},
+  {inv:'INV-2024-0015',cust:'TechStart Nigeria',items:2,total:28000,paid:14000,bal:14000,method:'Card',status:'partially_paid',date:'May 14, 2024'},
+  {inv:'INV-2024-0014',cust:'Walk-in',items:1,total:4000,paid:4000,bal:0,method:'Cash',status:'paid',date:'May 13, 2024'},
+];
+const statusBadge={paid:'<span class="badge badge-green">Paid</span>',pending:'<span class="badge badge-orange">Pending</span>',partially_paid:'<span class="badge" style="background:var(--warning-light);color:var(--warning)">Partial</span>',cancelled:'<span class="badge badge-red">Cancelled</span>'};
+document.getElementById('salesTable').innerHTML=SALES.map(s=>`
+  <tr>
+    <td><span class="font-mono" style="font-size:0.75rem;color:var(--primary);font-weight:600">${s.inv}</span></td>
+    <td style="font-weight:500">${s.cust}</td>
+    <td class="text-muted">${s.items} item${s.items>1?'s':''}</td>
+    <td style="font-weight:600">₦${s.total.toLocaleString()}</td>
+    <td style="color:var(--success);font-weight:500">₦${s.paid.toLocaleString()}</td>
+    <td style="color:${s.bal>0?'var(--danger)':'var(--muted)'};font-weight:${s.bal>0?'600':'400'}">${s.bal>0?'₦'+s.bal.toLocaleString():'—'}</td>
+    <td class="text-muted">${s.method}</td>
+    <td>${statusBadge[s.status]}</td>
+    <td class="text-muted" style="font-size:0.75rem">${s.date}</td>
+    <td><button onclick="viewInvoice('${s.inv}')" style="background:none;border:none;cursor:pointer;color:var(--muted);padding:4px 8px;border-radius:8px;font-size:14px" title="View">👁</button></td>
+  </tr>`).join('');
+
+// Cart
+let cart=[];
+const SERVICES=[
+  {name:'A4 BW Print',price:20},{name:'A4 Color Print',price:100},{name:'A3 Color',price:200},
+  {name:'Lamination A4',price:200},{name:'Spiral Binding',price:500},{name:'Business Cards',price:5000},
+  {name:'Banner /sqm',price:3000},{name:'Photocopy',price:15},
+];
+document.getElementById('quickServices').innerHTML=SERVICES.map(s=>`
+  <button onclick="addService('${s.name}',${s.price})" style="font-size:0.7rem;padding:5px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-family:inherit;color:var(--text);transition:all 0.15s" onmouseover="this.style.background='var(--primary-light)';this.style.color='var(--primary)'" onmouseout="this.style.background='var(--bg)';this.style.color='var(--text)'">+ ${s.name}</button>
+`).join('');
+
+function addService(name,price){cart.push({desc:name,qty:1,price});renderCart()}
+function addCustomItem(){cart.push({desc:'Custom Item',qty:1,price:0});renderCart()}
+function removeItem(i){cart.splice(i,1);renderCart()}
+
+function renderCart(){
+  document.getElementById('cartCount').textContent=cart.length;
+  if(cart.length===0){
+    document.getElementById('cartItems').innerHTML='<div style="border:2px dashed var(--border);border-radius:12px;padding:24px;text-align:center;font-size:0.8125rem;color:var(--muted)">Add services above or click + Custom Item</div>';
+    calcTotal();return;
+  }
+  document.getElementById('cartItems').innerHTML=cart.map((item,i)=>`
+    <div style="display:flex;align-items:center;gap:6px;padding:6px;background:var(--bg);border-radius:10px;margin-bottom:6px">
+      <input class="input" value="${item.desc}" oninput="cart[${i}].desc=this.value" style="flex:1;font-size:0.75rem;padding:7px 10px">
+      <input class="input" type="number" value="${item.qty}" min="1" oninput="cart[${i}].qty=+this.value;calcTotal()" style="width:52px;font-size:0.75rem;padding:7px 8px;text-align:center">
+      <input class="input" type="number" value="${item.price}" oninput="cart[${i}].price=+this.value;calcTotal()" style="width:88px;font-size:0.75rem;padding:7px 8px">
+      <span style="font-size:0.75rem;font-weight:700;width:72px;text-align:right;color:var(--primary)">₦${(item.qty*item.price).toLocaleString()}</span>
+      <button onclick="removeItem(${i})" style="background:none;border:none;cursor:pointer;color:var(--danger);font-size:14px;padding:2px 4px">✕</button>
+    </div>`).join('');
+  calcTotal();
+}
+
+function calcTotal(){
+  const sub=cart.reduce((s,i)=>s+i.qty*i.price,0);
+  const dt=document.getElementById('discType').value;
+  const dv=+document.getElementById('discVal').value||0;
+  const disc=dt==='pct'?(sub*dv/100):dv;
+  const tax=+document.getElementById('taxRate').value||0;
+  const taxAmt=(sub-disc)*tax/100;
+  const total=sub-disc+taxAmt;
+  document.getElementById('summSubtotal').textContent='₦'+sub.toLocaleString();
+  document.getElementById('summTotal').textContent='₦'+Math.round(total).toLocaleString();
+  document.getElementById('createSaleBtn').textContent='Create Sale · ₦'+Math.round(total).toLocaleString();
+  if(disc>0){document.getElementById('discLine').style.display='block';document.getElementById('discLine').textContent='-₦'+Math.round(disc).toLocaleString()+' discount';}else document.getElementById('discLine').style.display='none';
+  if(taxAmt>0){document.getElementById('taxLine').style.display='block';document.getElementById('taxLine').textContent='+₦'+Math.round(taxAmt).toLocaleString()+' tax';}else document.getElementById('taxLine').style.display='none';
+  calcBalance();
+}
+function calcBalance(){
+  const total=cart.reduce((s,i)=>s+i.qty*i.price,0);
+  const paid=+document.getElementById('amtPaid').value||0;
+  const bal=total-paid;
+  if(paid>0&&bal>0){document.getElementById('balanceLine').style.display='flex';document.getElementById('balanceAmt').textContent='₦'+bal.toLocaleString();}
+  else document.getElementById('balanceLine').style.display='none';
+}
+function payFull(){
+  const sub=cart.reduce((s,i)=>s+i.qty*i.price,0);
+  document.getElementById('amtPaid').value=sub;calcBalance();
+}
+function createSale(){
+  if(cart.length===0){showToast('Add at least one item');return;}
+  closeModal('createSaleModal');
+  showToast('Sale created! Invoice INV-2024-0024 generated.');
+  cart=[];renderCart();
+}
+function viewInvoice(inv){
+  const s=SALES.find(x=>x.inv===inv);
+  if(!s)return;
+  document.getElementById('invoiceTitle').textContent=inv;
+  document.getElementById('invoiceBody').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;font-size:0.8125rem">
+      <div><div class="label">Customer</div><div style="font-weight:600">${s.cust}</div></div>
+      <div><div class="label">Status</div>${statusBadge[s.status]}</div>
+      <div><div class="label">Date</div><div>${s.date}</div></div>
+      <div><div class="label">Method</div><div>${s.method}</div></div>
+    </div>
+    <div style="background:var(--bg);border-radius:12px;padding:14px;font-size:0.8125rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;color:var(--muted)"><span>Subtotal</span><span>₦${s.total.toLocaleString()}</span></div>
+      <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1rem"><span>Total</span><span style="color:var(--primary)">₦${s.total.toLocaleString()}</span></div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;color:var(--success)"><span>Paid</span><span>₦${s.paid.toLocaleString()}</span></div>
+        ${s.bal>0?`<div style="display:flex;justify-content:space-between;margin-top:4px;color:var(--danger);font-weight:700"><span>Balance Due</span><span>₦${s.bal.toLocaleString()}</span></div>`:''}
+      </div>
+    </div>`;
+  openModal('invoiceModal');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintFlow — Inventory</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">🖨</div><span class="logo-text">PrintFlow</span></div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user"><div class="user-row"><div class="avatar">SA</div><div class="user-info"><div class="user-name">System Admin</div><div class="user-role">Administrator</div></div></div></div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="topbar-btn menu-btn" id="menuBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="topbar-spacer"></div>
+      <button class="topbar-btn" id="darkToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg></button>
+      <button class="topbar-btn notif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="avatar">SA</div>
+    </header>
+    <main class="page-content">
+
+      <div class="page-header animate">
+        <div>
+          <div class="page-title">Inventory</div>
+          <div class="page-subtitle">9 items · Total stock value ₦485,000</div>
+        </div>
+        <div class="page-actions">
+          <div class="search-wrap" style="width:180px">
+            <span class="search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input class="input" placeholder="Search items..." style="font-size:0.8125rem" oninput="filterTable(this.value)">
+          </div>
+          <select class="input" style="width:150px;font-size:0.8125rem" onchange="filterCat(this.value)">
+            <option value="">All Categories</option>
+            <option>Paper</option><option>Ink & Toner</option><option>Binding Materials</option><option>Lamination</option><option>Finishing</option>
+          </select>
+          <button id="lowStockBtn" onclick="toggleLowStock()" class="btn btn-secondary" style="gap:6px">
+            ⚠️ Low Stock <span style="background:var(--danger-light);color:var(--danger);padding:1px 7px;border-radius:20px;font-size:0.7rem;font-weight:700">3</span>
+          </button>
+          <button class="btn btn-primary" onclick="openModal('addItemModal')">+ Add Item</button>
+        </div>
+      </div>
+
+      <!-- Low Stock Alert -->
+      <div class="alert alert-danger animate delay-1" id="lowStockAlert">
+        <div class="alert-icon">⚠️</div>
+        <div>
+          <div class="alert-text"><strong>3 items</strong> are below minimum stock — A4 White Bond Paper (8 reams left), Black Toner (2 units), Cyan Toner (1 unit).</div>
+        </div>
+        <button onclick="document.getElementById('lowStockAlert').style.display='none'" style="background:none;border:none;cursor:pointer;color:inherit;margin-left:auto;font-size:16px;opacity:0.5">✕</button>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="card animate delay-2">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item Name</th><th>SKU</th><th>Category</th><th>Stock</th><th>Min Stock</th><th>Cost Price</th><th>Sell Price</th><th>Stock Value</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Add/Edit Item Modal -->
+<div class="modal-overlay" id="addItemModal">
+  <div class="modal lg">
+    <div class="modal-head">
+      <span class="modal-title" id="itemModalTitle">Add Inventory Item</span>
+      <button class="modal-close" onclick="closeModal('addItemModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="label">Item Name *</label>
+          <input class="input" id="itemName" placeholder="e.g. A4 White Bond Paper">
+        </div>
+        <div class="form-group">
+          <label class="label">SKU</label>
+          <input class="input" placeholder="e.g. PAP-A4-WB">
+        </div>
+        <div class="form-group">
+          <label class="label">Category</label>
+          <select class="input"><option>Paper</option><option>Ink & Toner</option><option>Binding Materials</option><option>Lamination</option><option>Finishing</option></select>
+        </div>
+        <div class="form-group">
+          <label class="label">Unit</label>
+          <select class="input"><option>ream</option><option>units</option><option>pack</option><option>box</option><option>roll</option><option>sheet</option></select>
+        </div>
+        <div class="form-group">
+          <label class="label">Barcode</label>
+          <input class="input" placeholder="Optional">
+        </div>
+        <div class="form-group">
+          <label class="label">Initial Quantity</label>
+          <input class="input" type="number" value="0" min="0">
+        </div>
+        <div class="form-group">
+          <label class="label">Minimum Stock Alert</label>
+          <input class="input" type="number" value="5" min="0">
+        </div>
+        <div class="form-group">
+          <label class="label">Cost Price (₦)</label>
+          <input class="input" type="number" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="label">Selling Price (₦)</label>
+          <input class="input" type="number" placeholder="0">
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="label">Description</label>
+          <textarea class="input" rows="2" placeholder="Optional description..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('addItemModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveItem()">Add Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- Adjust Stock Modal -->
+<div class="modal-overlay" id="adjustModal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-head">
+      <span class="modal-title">Adjust Stock: <span id="adjustItemName"></span></span>
+      <button class="modal-close" onclick="closeModal('adjustModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--bg);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:0.8125rem">
+        Current stock: <strong id="adjustCurrent"></strong>
+      </div>
+      <div class="form-group">
+        <label class="label">Adjustment Type</label>
+        <select class="input" id="adjustType">
+          <option value="purchase">Purchase (Add stock)</option>
+          <option value="usage">Usage (Deduct stock)</option>
+          <option value="set">Manual Adjustment (Set to)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="label">Quantity</label>
+        <input class="input" type="number" id="adjustQty" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <label class="label">Notes</label>
+        <input class="input" id="adjustNotes" placeholder="Reason for adjustment...">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('adjustModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="doAdjust()">Update Stock</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--text);color:var(--card);padding:12px 20px;border-radius:12px;font-size:0.8125rem;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999"></div>
+
+<script src="../assets/shared.js"></script>
+<script>
+const NAV=[{icon:'⊞',label:'Dashboard',href:'dashboard.html'},{icon:'🛍',label:'Sales & POS',href:'sales.html'},{icon:'🖨',label:'Print Jobs',href:'jobs.html'},{icon:'📦',label:'Inventory',href:'inventory.html'},{icon:'👥',label:'Customers',href:'customers.html'},{icon:'💳',label:'Transactions',href:'transactions.html'},{icon:'📊',label:'Reports',href:'reports.html'},{icon:'⚙️',label:'Settings',href:'settings.html'}];
+document.getElementById('sidebarNav').innerHTML=NAV.map(n=>`<a href="${n.href}" class="nav-item${n.label==='Inventory'?' active':''}"><span>${n.icon}</span><span>${n.label}</span></a>`).join('');
+if(localStorage.getItem('pf_dark')==='1')document.documentElement.classList.add('dark');
+document.getElementById('darkToggle').onclick=()=>{const on=document.documentElement.classList.toggle('dark');localStorage.setItem('pf_dark',on?'1':'0')};
+document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')};
+document.getElementById('sidebarOverlay').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')};
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.transform='translateY(0)';t.style.opacity='1';setTimeout(()=>{t.style.transform='translateY(80px)';t.style.opacity='0'},3000)}
+
+let ITEMS=[
+  {id:1,name:'A4 White Bond Paper (500 sheets)',sku:'PAP-A4-WB',cat:'Paper',qty:8,min:10,cost:1500,sell:2000,unit:'ream'},
+  {id:2,name:'A3 White Bond Paper (500 sheets)',sku:'PAP-A3-WB',cat:'Paper',qty:20,min:5,cost:3000,sell:4000,unit:'ream'},
+  {id:3,name:'A4 Glossy Photo Paper',sku:'PAP-A4-GP',cat:'Paper',qty:15,min:5,cost:3500,sell:5000,unit:'pack'},
+  {id:4,name:'Black Toner Cartridge',sku:'INK-BLK-01',cat:'Ink & Toner',qty:2,min:3,cost:8000,sell:12000,unit:'unit'},
+  {id:5,name:'Cyan Toner Cartridge',sku:'INK-CYN-01',cat:'Ink & Toner',qty:1,min:2,cost:10000,sell:15000,unit:'unit'},
+  {id:6,name:'Magenta Toner Cartridge',sku:'INK-MAG-01',cat:'Ink & Toner',qty:5,min:2,cost:10000,sell:15000,unit:'unit'},
+  {id:7,name:'Yellow Toner Cartridge',sku:'INK-YLW-01',cat:'Ink & Toner',qty:5,min:2,cost:10000,sell:15000,unit:'unit'},
+  {id:8,name:'A4 Spiral Binding (100 pcs)',sku:'BND-SPR-A4',cat:'Binding Materials',qty:10,min:3,cost:2000,sell:3500,unit:'pack'},
+  {id:9,name:'A4 Lamination Pouches (100 pcs)',sku:'LAM-A4-100',cat:'Lamination',qty:12,min:4,cost:3000,sell:5000,unit:'pack'},
+];
+
+let showLowOnly=false,searchQ='',catQ='';
+let adjustId=null;
+
+function isLow(item){return item.qty<=item.min}
+
+function renderTable(){
+  let items=ITEMS;
+  if(showLowOnly)items=items.filter(i=>isLow(i));
+  if(searchQ)items=items.filter(i=>i.name.toLowerCase().includes(searchQ)||i.sku.toLowerCase().includes(searchQ));
+  if(catQ)items=items.filter(i=>i.cat===catQ);
+
+  document.getElementById('inventoryTable').innerHTML=items.map(item=>{
+    const low=isLow(item);
+    const value=(item.qty*item.cost).toLocaleString();
+    return `<tr>
+      <td style="font-weight:600">${item.name}${low?'<span style="font-size:0.65rem;background:var(--danger-light);color:var(--danger);padding:2px 6px;border-radius:6px;margin-left:6px;font-weight:700">LOW</span>':''}</td>
+      <td><span class="font-mono" style="font-size:0.72rem;color:var(--muted)">${item.sku}</span></td>
+      <td><span class="badge badge-gray">${item.cat}</span></td>
+      <td style="font-weight:700;color:${low?'var(--danger)':'var(--text)'}">${item.qty} ${item.unit}</td>
+      <td class="text-muted">${item.min}</td>
+      <td>₦${item.cost.toLocaleString()}</td>
+      <td style="color:var(--primary);font-weight:600">₦${item.sell.toLocaleString()}</td>
+      <td>₦${value}</td>
+      <td>${low?'<span class="badge badge-red">Low Stock</span>':'<span class="badge badge-green">OK</span>'}</td>
+      <td>
+        <div style="display:flex;gap:4px">
+          <button onclick="editItem(${item.id})" style="background:none;border:none;cursor:pointer;color:var(--muted);padding:4px 6px;border-radius:7px;font-size:13px" title="Edit">✏️</button>
+          <button onclick="openAdjust(${item.id})" style="background:none;border:none;cursor:pointer;color:var(--muted);padding:4px 6px;border-radius:7px;font-size:13px" title="Adjust stock">↕️</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function filterTable(q){searchQ=q.toLowerCase();renderTable()}
+function filterCat(c){catQ=c;renderTable()}
+function toggleLowStock(){showLowOnly=!showLowOnly;document.getElementById('lowStockBtn').style.background=showLowOnly?'var(--danger-light)':'';renderTable()}
+
+function editItem(id){
+  const item=ITEMS.find(i=>i.id===id);
+  document.getElementById('itemModalTitle').textContent='Edit: '+item.name;
+  document.getElementById('itemName').value=item.name;
+  openModal('addItemModal');
+}
+
+function saveItem(){
+  showToast('Item saved successfully!');
+  closeModal('addItemModal');
+}
+
+function openAdjust(id){
+  const item=ITEMS.find(i=>i.id===id);
+  adjustId=id;
+  document.getElementById('adjustItemName').textContent=item.name.split(' ').slice(0,3).join(' ')+'…';
+  document.getElementById('adjustCurrent').textContent=item.qty+' '+item.unit;
+  document.getElementById('adjustQty').value='';
+  document.getElementById('adjustNotes').value='';
+  openModal('adjustModal');
+}
+
+function doAdjust(){
+  const type=document.getElementById('adjustType').value;
+  const qty=+document.getElementById('adjustQty').value;
+  if(!qty){showToast('Enter a quantity');return;}
+  const item=ITEMS.find(i=>i.id===adjustId);
+  if(type==='purchase')item.qty+=qty;
+  else if(type==='usage'){if(qty>item.qty){showToast('Insufficient stock!');return;}item.qty-=qty;}
+  else item.qty=qty;
+  closeModal('adjustModal');
+  renderTable();
+  showToast('Stock updated: '+item.name.split('(')[0].trim()+' → '+item.qty+' '+item.unit);
+}
+
+renderTable();
+</script>
+</body>
+</html>

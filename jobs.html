@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintFlow — Print Jobs</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">🖨</div><span class="logo-text">PrintFlow</span></div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user"><div class="user-row"><div class="avatar">SA</div><div class="user-info"><div class="user-name">System Admin</div><div class="user-role">Administrator</div></div></div></div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="topbar-btn menu-btn" id="menuBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="topbar-spacer"></div>
+      <button class="topbar-btn" id="darkToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg></button>
+      <button class="topbar-btn notif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="avatar">SA</div>
+    </header>
+    <main class="page-content">
+
+      <div class="page-header animate">
+        <div>
+          <div class="page-title">Print Jobs</div>
+          <div class="page-subtitle">13 total jobs · Drag cards to change status</div>
+        </div>
+        <div class="page-actions">
+          <div class="search-wrap" style="width:180px">
+            <span class="search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input class="input" placeholder="Search jobs..." style="font-size:0.8125rem">
+          </div>
+          <select class="input" style="width:140px;font-size:0.8125rem"><option>All Priorities</option><option>Rush</option><option>High</option><option>Normal</option><option>Low</option></select>
+          <button class="btn btn-primary" onclick="openModal('createJobModal')">+ New Job</button>
+        </div>
+      </div>
+
+      <!-- Kanban Board -->
+      <div class="kanban animate delay-1" id="kanbanBoard"></div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Create Job Modal -->
+<div class="modal-overlay" id="createJobModal">
+  <div class="modal lg">
+    <div class="modal-head">
+      <span class="modal-title">New Print Job</span>
+      <button class="modal-close" onclick="closeModal('createJobModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="label">Job Title *</label>
+          <input class="input" placeholder="e.g. Business Cards 500pcs">
+        </div>
+        <div class="form-group">
+          <label class="label">Customer</label>
+          <select class="input"><option>Walk-in Customer</option><option>TechStart Nigeria</option><option>Lagos University</option><option>Grace Okonkwo</option><option>FreshMart Superstore</option></select>
+        </div>
+        <div class="form-group">
+          <label class="label">Assigned To</label>
+          <select class="input"><option>Unassigned</option><option>John Staff</option><option>System Admin</option></select>
+        </div>
+        <div class="form-group">
+          <label class="label">Print Type</label>
+          <select class="input"><option>Document</option><option>Banner</option><option>Business Card</option><option>Sticker</option><option>Large Format</option><option>Photocopy</option></select>
+        </div>
+        <div class="form-group">
+          <label class="label">Paper Size</label>
+          <select class="input"><option>A4</option><option>A3</option><option>A5</option><option>Letter</option><option>Legal</option><option>Custom</option></select>
+        </div>
+        <div class="form-group">
+          <label class="label">Color Mode</label>
+          <select class="input"><option>Black & White</option><option>Full Color</option></select>
+        </div>
+        <div class="form-group">
+          <label class="label">Priority</label>
+          <select class="input"><option>Normal</option><option>Low</option><option>High</option><option>Rush</option></select>
+        </div>
+        <div class="form-group">
+          <label class="label">Copies</label>
+          <input class="input" type="number" value="1" min="1">
+        </div>
+        <div class="form-group">
+          <label class="label">Pages per Copy</label>
+          <input class="input" type="number" value="1" min="1">
+        </div>
+        <div class="form-group">
+          <label class="label">Binding</label>
+          <select class="input"><option>None</option><option>Spiral</option><option>Comb</option><option>Hardcover</option><option>Staple</option></select>
+        </div>
+        <div class="form-group">
+          <label class="label">Lamination</label>
+          <select class="input"><option>None</option><option>Gloss</option><option>Matte</option><option>Soft Touch</option></select>
+        </div>
+        <div class="form-group">
+          <label class="label">Estimated Price (₦)</label>
+          <input class="input" type="number" placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <label class="label">Due Date</label>
+          <input class="input" type="datetime-local">
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="label">Notes</label>
+          <textarea class="input" rows="2" placeholder="Special instructions..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal('createJobModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('createJobModal');showToast('Print job created successfully!')">Create Job</button>
+    </div>
+  </div>
+</div>
+
+<!-- Job Detail Modal -->
+<div class="modal-overlay" id="jobDetailModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="detailTitle">Job Details</span>
+      <button class="modal-close" onclick="closeModal('jobDetailModal')">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary btn-sm" onclick="closeModal('jobDetailModal')">Close</button>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('jobDetailModal');showToast('Status updated!')">Mark In Progress</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--text);color:var(--card);padding:12px 20px;border-radius:12px;font-size:0.8125rem;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999"></div>
+
+<script src="../assets/shared.js"></script>
+<script>
+const NAV=[{icon:'⊞',label:'Dashboard',href:'dashboard.html'},{icon:'🛍',label:'Sales & POS',href:'sales.html'},{icon:'🖨',label:'Print Jobs',href:'jobs.html'},{icon:'📦',label:'Inventory',href:'inventory.html'},{icon:'👥',label:'Customers',href:'customers.html'},{icon:'💳',label:'Transactions',href:'transactions.html'},{icon:'📊',label:'Reports',href:'reports.html'},{icon:'⚙️',label:'Settings',href:'settings.html'}];
+document.getElementById('sidebarNav').innerHTML=NAV.map(n=>`<a href="${n.href}" class="nav-item${n.label==='Print Jobs'?' active':''}"><span>${n.icon}</span><span>${n.label}</span></a>`).join('');
+if(localStorage.getItem('pf_dark')==='1')document.documentElement.classList.add('dark');
+document.getElementById('darkToggle').onclick=()=>{const on=document.documentElement.classList.toggle('dark');localStorage.setItem('pf_dark',on?'1':'0')};
+document.getElementById('menuBtn').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')};
+document.getElementById('sidebarOverlay').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')};
+
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.transform='translateY(0)';t.style.opacity='1';setTimeout(()=>{t.style.transform='translateY(80px)';t.style.opacity='0'},3000)}
+
+const JOBS={
+  queued:[
+    {id:'JOB-2024-006',title:'A4 Color Reports x200',cust:'Lagos University',priority:'high',price:'₦40,000',due:'May 20'},
+    {id:'JOB-2024-007',title:'Sticker Sheets x50',cust:'Adebayo Enterprises',priority:'low',price:'₦75,000',due:'May 22'},
+    {id:'JOB-2024-008',title:'Photocopy x500 pages',cust:'Walk-in',priority:'normal',price:'₦7,500',due:'Today'},
+  ],
+  in_progress:[
+    {id:'JOB-2024-001',title:'Business Cards 500pcs',cust:'TechStart Nigeria',priority:'rush',price:'₦25,000',due:'Today'},
+    {id:'JOB-2024-004',title:'Banner 3×1m Flex',cust:'FreshMart Superstore',priority:'normal',price:'₦9,000',due:'May 19'},
+    {id:'JOB-2024-009',title:'Thesis Binding x3',cust:'Grace Okonkwo',priority:'high',price:'₦4,500',due:'May 18'},
+  ],
+  completed:[
+    {id:'JOB-2024-003',title:'Spiral Bound Reports',cust:'Grace Okonkwo',priority:'normal',price:'₦3,500',due:'May 16'},
+    {id:'JOB-2024-005',title:'Company Letterheads',cust:'Adebayo Enterprises',priority:'normal',price:'₦18,000',due:'May 15'},
+    {id:'JOB-2024-010',title:'A3 Posters x20',cust:'TechStart Nigeria',priority:'high',price:'₦16,000',due:'May 14'},
+    {id:'JOB-2024-011',title:'Laminated IDs x40',cust:'Lagos University',priority:'normal',price:'₦8,000',due:'May 13'},
+  ],
+  on_hold:[
+    {id:'JOB-2024-002',title:'A4 Colour Flyers x1000',cust:'FreshMart Superstore',priority:'normal',price:'₦50,000',due:'May 25'},
+    {id:'JOB-2024-012',title:'Custom Stationery Pack',cust:'Adebayo Enterprises',priority:'low',price:'₦35,000',due:'May 28'},
+  ]
+};
+
+const COLS=[
+  {key:'queued',label:'Queued',cls:'blue'},
+  {key:'in_progress',label:'In Progress',cls:'yellow'},
+  {key:'completed',label:'Completed',cls:'green'},
+  {key:'on_hold',label:'On Hold',cls:'gray'},
+];
+
+const priTag={rush:'<span class="priority-tag p-rush">Rush</span>',high:'<span class="priority-tag p-high">High</span>',normal:'<span class="priority-tag p-normal">Normal</span>',low:'<span class="priority-tag p-low">Low</span>'};
+
+function renderBoard(){
+  const board=document.getElementById('kanbanBoard');
+  board.innerHTML=COLS.map(col=>`
+    <div class="kanban-col ${col.cls}" ondragover="event.preventDefault()" ondrop="handleDrop(event,'${col.key}')">
+      <div class="kanban-head">
+        <span class="kanban-label">${col.label}</span>
+        <span class="kanban-count">${JOBS[col.key].length}</span>
+      </div>
+      <div class="kanban-cards">
+        ${JOBS[col.key].length===0?'<div style="text-align:center;padding:24px;font-size:0.75rem;color:var(--muted)">No jobs</div>':''}
+        ${JOBS[col.key].map(j=>`
+          <div class="job-card" draggable="true" ondragstart="handleDragStart(event,'${j.id}','${col.key}')" onclick="showDetail(${JSON.stringify(j).replace(/"/g,'&quot;')})">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px">
+              <div class="job-card-title">${j.title}</div>
+              ${priTag[j.priority]}
+            </div>
+            <div class="job-card-id">${j.id}</div>
+            <div class="job-card-meta">
+              ${j.cust?`<div class="job-meta-row"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>${j.cust}</div>`:''}
+              <div class="job-meta-row"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>${j.due}</div>
+              <div class="job-meta-row" style="color:var(--primary);font-weight:700">${j.price}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+let dragId=null,dragFrom=null;
+function handleDragStart(e,id,from){dragId=id;dragFrom=from;e.dataTransfer.effectAllowed='move';}
+function handleDrop(e,toStatus){
+  if(!dragId||dragFrom===toStatus)return;
+  const job=JOBS[dragFrom].find(j=>j.id===dragId);
+  if(!job)return;
+  JOBS[dragFrom]=JOBS[dragFrom].filter(j=>j.id!==dragId);
+  JOBS[toStatus].push(job);
+  dragId=null;dragFrom=null;
+  renderBoard();
+  showToast('Job moved to '+toStatus.replace('_',' '));
+}
+
+function showDetail(j){
+  document.getElementById('detailTitle').textContent=j.title;
+  document.getElementById('detailBody').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:0.8125rem">
+      <div><div class="label">Job Number</div><div class="font-mono" style="font-size:0.75rem">${j.id}</div></div>
+      <div><div class="label">Priority</div>${priTag[j.priority]}</div>
+      <div><div class="label">Customer</div><div>${j.cust||'Walk-in'}</div></div>
+      <div><div class="label">Due Date</div><div>${j.due}</div></div>
+      <div><div class="label">Estimated Price</div><div style="font-weight:700;color:var(--primary)">${j.price}</div></div>
+    </div>`;
+  openModal('jobDetailModal');
+}
+
+renderBoard();
+</script>
+</body>
+</html>
